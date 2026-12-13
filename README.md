@@ -28,7 +28,7 @@ Add to your `pom.xml`:
 <dependency>
     <groupId>io.github.licensechain</groupId>
     <artifactId>licensechain-java-sdk</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
 </dependency>
 ```
 
@@ -503,7 +503,7 @@ This project is licensed under the MIT License (ELv2) — see the [LICENSE](LICE
 
 - **Documentation**: [https://docs.licensechain.app/en/sdk](https://docs.licensechain.app/en/sdk)
 - **Issues**: [GitHub Issues](https://github.com/LicenseChain/LicenseChain-Java-SDK/issues)
-- **Discord**: [LicenseChain Discord](https://discord.gg/licensechain)
+- **Discord**: [LicenseChain Discord](https://discord.gg/yZ2bYdj4g)
 - **Email**: support@licensechain.app
 
 ## 🔗 Related Projects

@@ -1,3 +1,7 @@
+## Status
+
+- **Tagged v1.0.2 (2026-12-12):** MIT relicense + OkHttp 4.12.0 pin for Maven Central consumers.
+
 # LicenseChain Java SDK Roadmap
 
 ## Current Focus
