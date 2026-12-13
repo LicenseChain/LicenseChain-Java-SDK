@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-- Pinned OkHttp to 4.12.0; OkHttp 5.x Maven artifact is metadata-only and breaks compilation.
+## [1.0.2] - 2026-12-12
+
+- Relicensed public SDK surface under MIT (aligned with sibling public SDKs; replaces Elastic-2.0).
+- Pinned OkHttp to 4.12.0 (OkHttp 5.x Maven artifact is metadata-only and breaks compilation).
+- CI continues to run on `dev` and `main`.
 
 ## [1.0.1] - 2026-10-10
 
