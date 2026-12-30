@@ -28,7 +28,7 @@ Add to your `pom.xml`:
 <dependency>
     <groupId>io.github.licensechain</groupId>
     <artifactId>licensechain-java-sdk</artifactId>
-    <version>1.0.2</version>
+    <version>1.0.3</version>
 </dependency>
 ```
 
@@ -37,7 +37,7 @@ Add to your `pom.xml`:
 Add to your `build.gradle`:
 
 ```gradle
-implementation 'io.github.licensechain:licensechain-java-sdk:1.0.1'
+implementation 'io.github.licensechain:licensechain-java-sdk:1.0.3'
 ```
 
 ### Method 3: Manual Installation
