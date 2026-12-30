@@ -310,6 +310,45 @@ public class LicenseChainClient {
     }
 
     /**
+     * Bind this device with POST /licenses/activate. This does not change license status;
+     * activateLicense(licenseId) remains the status update.
+     * Retrying the same key and device returns the same activationToken.
+     */
+    public JsonObject activateDevice(String licenseKey, String hwuid, String label) throws LicenseChainException {
+        if (licenseKey == null || licenseKey.trim().isEmpty()) {
+            throw new LicenseChainException("license_key cannot be empty");
+        }
+        JsonObject request = new JsonObject();
+        request.addProperty("key", licenseKey);
+        if (hwuid != null && !hwuid.trim().isEmpty()) {
+            request.addProperty("hwuid", hwuid.trim());
+        } else {
+            request.addProperty("hwuid", generateDefaultHwuid());
+        }
+        if (label != null && !label.trim().isEmpty()) {
+            request.addProperty("label", label.trim());
+        }
+        return post("/licenses/activate", request, JsonObject.class);
+    }
+
+    /** Release a device activated by activateDevice(), using its activationToken. */
+    public JsonObject deactivateDevice(String licenseKey, String activationToken, String hwuid) throws LicenseChainException {
+        if (licenseKey == null || licenseKey.trim().isEmpty()) {
+            throw new LicenseChainException("license_key cannot be empty");
+        }
+        if (activationToken == null || activationToken.trim().isEmpty()) {
+            throw new LicenseChainException("activation_token cannot be empty");
+        }
+        JsonObject request = new JsonObject();
+        request.addProperty("key", licenseKey);
+        request.addProperty("activationToken", activationToken);
+        if (hwuid != null && !hwuid.trim().isEmpty()) {
+            request.addProperty("hwuid", hwuid.trim());
+        }
+        return post("/licenses/deactivate", request, JsonObject.class);
+    }
+
+    /**
      * Activate a license
      */
     public void activateLicense(String licenseId) throws LicenseChainException {
