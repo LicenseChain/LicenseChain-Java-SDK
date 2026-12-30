@@ -151,6 +151,23 @@ try {
 }
 ```
 
+### Device Activation
+
+Products set to explicit activation require the device to activate before verification succeeds. Store the returned `activationToken`; deactivation needs it. `activateLicense(licenseId)` still updates license status and is separate from device activation.
+
+```java
+// Activate this device (hardware ID defaults to this machine when omitted)
+JsonObject activation = client.activateDevice("LICENSE-KEY-HERE", null, "Office laptop");
+System.out.println("Activation token: " + activation.get("activationToken").getAsString());
+
+// Verify as usual once the device is activated
+JsonObject verified = client.verifyLicenseWithDetails("LICENSE-KEY-HERE", null);
+System.out.println("Valid: " + verified.get("valid").getAsBoolean());
+
+// Release the device, for example before moving to a new machine
+client.deactivateDevice("LICENSE-KEY-HERE", activation.get("activationToken").getAsString(), null);
+```
+
 ### Webhook Integration
 
 ```java
